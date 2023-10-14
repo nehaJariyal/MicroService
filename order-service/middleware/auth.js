@@ -2,7 +2,6 @@ const jwt = require('jsonwebtoken')
 const Redis=require('ioredis')
 const client=new Redis()
 
-
 module.exports =  async function (req, res, next) {
 
     const order_token=await client.get('token:1')

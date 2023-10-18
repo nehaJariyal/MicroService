@@ -3,7 +3,6 @@ const nodemailer = require('nodemailer');
 const logger = require('../models/logger.js');
 const client = require('../models/client.js')
 const jwt = require('jsonwebtoken');
-const { error } = require('winston');
 
 const secretKeyStore = new Map();
 
@@ -46,13 +45,13 @@ module.exports = {
                 const result = password === user.password;
 
                 let token = jwt.sign({ email: email }, process.env.TOKEN_KEY, { expiresIn: "3h" })
-
-                await client.set('token:1', token)
-
-                user.token = token
+                  await client.set('token:1', token)
+                  user.token = token
+                   
 
                 if (result) {
                     res.status(200).send(user);
+                    logger.info(user)
 
                 } else {
                     res.status(400).json({ error: "password doesn't match" });

@@ -1,145 +1,195 @@
 {
-    "swagger": "2.0",
-    "info": {
-      "title": "User API",
-      "description": "API for user management",
-      "version": "1.0.0"
+  "swagger": "2.0",
+  "info": {
+    "title": "User and Order API",
+    "version": "1.0.0",
+    "description": "API for user and order management"
+  },
+  
+  "basePath": "/api",
+  "tags": [
+    {
+      "name": "User",
+      "description": "User operations"
     },
-    "host": "localhost:9192",
-    "basePath": "/",
-    "schemes": ["http"],
-    "paths": {
-      "/signup": {
-        "post": {
-          "summary": "Create a new user (Sign Up)",
-          "parameters": [
-            {
-              "name": "user",
-              "in": "body",
-              "schema": {
-                "$ref": "#/definitions/User"
-              }
-            }
-          ],
-          "responses": {
-            "200": {
-              "description": "User signed up successfully"
+    {
+      "name": "Order",
+      "description": "Order operations"
+    }
+  ],
+  "paths": {
+    "/signup": {
+      "post": {
+        "tags": [
+          "User"
+        ],
+        "summary": "Sign up a user",
+        "parameters": [
+          {
+            "name": "userData",
+            "in": "body",
+            "schema": {
+              "$ref": "#/definitions/UserSignUpData"
             },
-            "400": {
-              "description": "Invalid request payload"
-            }
+            "required": true
           }
-        }
-      },
-      "/login": {
-        "post": {
-          "summary": "Authenticate user (Log In)",
-          "parameters": [
-            {
-              "name": "userCredentials",
-              "in": "body",
-              "schema": {
-                "$ref": "#/definitions/UserCredentials"
-              }
-            }
-          ],
-          "responses": {
-            "200": {
-              "description": "User logged in successfully"
-            },
-            "401": {
-              "description": "Invalid credentials"
-            }
-          }
-        }
-      },
-      "/forgotPassword": {
-        "post": {
-          "summary": "Request password reset",
-          "parameters": [
-            {
-              "name": "userEmail",
-              "in": "body",
-              "schema": {
-                "$ref": "#/definitions/UserEmail"
-              }
-            }
-          ],
-          "responses": {
-            "200": {
-              "description": "Password reset request successful"
-            },
-            "404": {
-              "description": "User not found"
-            }
-          }
-        }
-      },
-      "/resetPassword": {
-        "post": {
-          "summary": "Reset user password",
-          "parameters": [
-            {
-              "name": "resetData",
-              "in": "body",
-              "schema": {
-                "$ref": "#/definitions/ResetPassword"
-              }
-            }
-          ],
-          "responses": {
-            "200": {
-              "description": "Password reset successful"
-            },
-            "400": {
-              "description": "Invalid request payload"
-            }
+        ],
+        "responses": {
+          "200": {
+            "description": "User signed up successfully"
+          },
+          "400": {
+            "description": "Bad request"
           }
         }
       }
     },
-    "definitions": {
-      "User": {
-        "type": "object",
-        "properties": {
-          "username": {
-            "type": "string"
+    "/login": {
+      "post": {
+        "tags": [
+          "User"
+        ],
+        "summary": "Log in",
+        "parameters": [
+          {
+            "name": "credentials",
+            "in": "body",
+            "schema": {
+              "$ref": "#/definitions/LoginCredentials"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "User logged in successfully"
           },
-          "password": {
-            "type": "string"
+          "400": {
+            "description": "Bad request"
           }
         }
-      },
-      "UserCredentials": {
-        "type": "object",
-        "properties": {
-          "username": {
-            "type": "string"
+      }
+    },
+    "/forgotPassword": {
+      "post": {
+        "tags": [
+          "User"
+        ],
+        "summary": "Request password reset",
+        "parameters": [
+          {
+            "name": "email",
+            "in": "body",
+            "schema": {
+              "$ref": "#/definitions/ForgotPasswordRequest"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Password reset link sent successfully"
           },
-          "password": {
-            "type": "string"
+          "400": {
+            "description": "Bad request"
           }
         }
-      },
-      "UserEmail": {
-        "type": "object",
-        "properties": {
-          "email": {
-            "type": "string"
+      }
+    },
+    "/resetPassword": {
+      "post": {
+        "tags": [
+          "User"
+        ],
+        "summary": "Reset password",
+        "parameters": [
+          {
+            "name": "resetData",
+            "in": "body",
+            "schema": {
+              "$ref": "#/definitions/ResetPasswordData"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Password reset successfully"
+          },
+          "401": {
+            "description": "Invalid or expired token"
+          },
+          "404": {
+            "description": "User not found"
           }
         }
-      },
-      "ResetPassword": {
-        "type": "object",
-        "properties": {
-          "email": {
-            "type": "string"
+      }
+    },
+    "/healthcheck": {
+      "get": {
+        "tags": [
+          "User"
+        ],
+        "summary": "Check server health",
+        "responses": {
+          "200": {
+            "description": "Server is healthy"
           },
-          "newPassword": {
-            "type": "string"
+          "503": {
+            "description": "Service unavailable"
+          }
+        }
+      }
+    },
+    "paths": {
+      "/order": {
+        "post": {
+          "tags": ["Order"],
+          "summary": "Create an order",
+          "description": "Create a new order",
+          "parameters": [
+            {
+              "name": "order",
+              "in": "body",
+              "required": true,
+              "schema": {
+                "$ref": "#/definitions/OrderInput"
+              }
+            }
+          ],
+          "responses": {
+            "201": {
+              "description": "Order created successfully",
+              "schema": {
+                "$ref": "#/definitions/OrderOutput"
+              }
+            },
+            "500": {
+              "description": "Could not create the order"
+            }
+          }
+        },
+        "get": {
+          "tags": ["Order"],
+          "summary": "Get all orders",
+          "description": "Get a list of all orders",
+          "responses": {
+            "200": {
+              "description": "Orders retrieved successfully",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/definitions/OrderOutput"
+                }
+              }
+            },
+            "500": {
+              "description": "Could not retrieve orders"
+            }
           }
         }
       }
     }
+
   }
-  
+}

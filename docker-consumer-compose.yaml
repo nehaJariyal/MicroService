@@ -1,0 +1,16 @@
+version: '3'
+services:
+
+  order-consumer-service:
+    build:
+      context: ./order-consumer-service
+ 
+      
+  loginconsumer-service:
+    build:
+      context: ./loginconsumer-service
+
+
+      
+
+

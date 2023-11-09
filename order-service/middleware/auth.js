@@ -1,6 +1,9 @@
 const jwt = require('jsonwebtoken')
 const Redis=require('ioredis')
-const client=new Redis()
+const client=new Redis({
+    host: 'redis', 
+  port: 6379, 
+})
 
 module.exports =  async function (req, res, next) {
 

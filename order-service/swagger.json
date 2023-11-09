@@ -1,0 +1,77 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Order Producer API",
+    "version": "1.0.0",
+    "description": "API for producing order requests to Kafka."
+  },
+  "paths": {
+    "/orderproducer": {
+      "post": {
+        "summary": "Produce an order request to Kafka",
+        "requestBody": {
+          "description": "Order request data",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "customerName": {
+                    "type": "string",
+                    "description": "Name of the customer"
+                  },
+                  "customerEmail": {
+                    "type": "string",
+                    "description": "Email of the customer"
+                  },
+                  "shippingAddress": {
+                    "type": "string",
+                    "description": "Shipping address"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Order request processed and sent to Kafka",
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Order request processed and sent to Kafka"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": "Internal Server Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}
+

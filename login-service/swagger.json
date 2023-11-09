@@ -1,0 +1,67 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Login API",
+    "version": "1.0.0",
+    "description": "API for processing login requests and sending them to Kafka."
+  },
+  "paths": {
+    "/login": {
+      "post": {
+        "summary": "Send login data to Kafka",
+        "description": "Sends login data to a Kafka topic.",
+        "requestBody": {
+          "description": "JSON data for login request",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "description": "Name of the user"
+                  },
+                  "email": {
+                    "type": "string",
+                    "description": "Email of the user"
+                  },
+                  "password": {
+                    "type": "string",
+                    "description": "Password of the user"
+                  },
+                  "contactNumber": {
+                    "type": "string",
+                    "description": "Contact number of the user"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Login request processed and sent to Kafka",
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Login request processed and sent to Kafka"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": "Internal Server Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

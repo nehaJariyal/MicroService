@@ -1,4 +1,4 @@
-const mongoose=require('./mongoose');
+const mongoose=require('./mongoose.js');
 const userSchema = new mongoose.Schema({
     name: {
        type: String,
@@ -26,4 +26,7 @@ const userSchema = new mongoose.Schema({
     },
    },{timestamps:true});
    
-  module.exports=mongoose.model("signUp", userSchema);
+  const User = mongoose.model("User", userSchema);
+
+module.exports = User;
+  
